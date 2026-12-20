@@ -5,7 +5,7 @@
 <title>曲江破坏场 · 双视角</title>
 <meta name="description" content="曲江校区 3D 物理解压游戏。五种第一人称武器、五种上帝视角工具和动态水面，支持键鼠和触屏操作。非官方校园模拟作品。">
 <link rel="icon" href="data:,">
-<link rel="preload" as="script" href="./play-F7LNFTXN.js">
+<link rel="preload" as="script" href="./play-S4ZCZBEO.js">
 <link rel="preload" href="./media/red_bricks_04-LSKAKEQB.jpg" as="image" crossorigin>
 <link rel="preload" href="./media/concrete_floor_02-4MTAUNOX.jpg" as="image" crossorigin>
 <link rel="preload" href="./media/leaf-JRH2KXBX.jpg" as="image" crossorigin>
@@ -88,13 +88,13 @@ h2{margin:0 0 18px;font-size:22px;display:flex;align-items:center;gap:10px}.clos
 #touch{display:none}
 @media(pointer:coarse){
  #touch{display:block}#hint{display:none}
- #pad,#shoot,#hop{pointer-events:auto;position:fixed;display:grid;place-items:center;border-radius:50%;border:1px solid #ffffff70;background:#14202c88}
+ #pad,#shoot,#hop,#sink{pointer-events:auto;position:fixed;display:grid;place-items:center;border-radius:50%;border:1px solid #ffffff70;background:#14202c88}
  #pad{bottom:175px;left:25px;width:93px;height:93px}#knob{width:34px;height:34px;background:#ffffffad;border-radius:50%}
  #shoot{bottom:184px;right:24px;background:#ffda45cf;color:#172027;width:73px;height:73px}
- #hop{bottom:266px;right:27px;width:50px;height:50px}
+ #hop,#sink{bottom:266px;right:27px;width:50px;height:50px;touch-action:none}#sink{right:85px;display:none}.airborne #sink{display:grid}
 }
 @media(max-height:540px) and (pointer:coarse){
- #pad{bottom:70px}#shoot{bottom:75px}#hop{bottom:156px}
+ #pad{bottom:70px}#shoot{bottom:75px}#hop,#sink{bottom:156px}
 }
 @media(max-width:860px){
  .tool{width:clamp(49px,16vw,68px);height:68px}.tool svg{width:43px;height:42px}
@@ -158,13 +158,30 @@ body:not(.orbit) #toolbar .tool svg{width:56px;height:48px}
  #boot p{font-size:16px}
  #toolbar .tool.on::after{content:"";width:var(--reload,0%);height:3px;background:#684312;position:absolute;bottom:0;left:0}
  @media(max-width:481px){#toolbar .tool span{font-size:11px}}
- #boot b{font-size:26px}#boot p{font-size:16px}#boot div:after{content:"";display:block;height:3px;width:180px;margin:22px auto;border-radius:2px;background:linear-gradient(90deg,#35424d 20%,#ffda45 50%,#35424d 80%);background-size:300% 100%;animation:slide 1.65s linear infinite}@keyframes slide{from{background-position:100%}to{background-position:0%}}</style>
+ 
+#startScreen{position:fixed;inset:0;z-index:5;display:flex;align-items:center;padding:5vw 8vw;background:linear-gradient(90deg,#0a1524f5 0%,#101d2add 26%,#0c1b2c77 53%,transparent 86%),linear-gradient(0deg,#09132270,transparent 36%);overflow:auto;touch-action:pan-y}
+#startScreen section{width:min(420px,100%);margin-block:auto}
+#startScreen h1{font-size:clamp(41px,5.4vw,77px);font-weight:950;letter-spacing:-.055em;line-height:1.14;margin:14px 0 26px;white-space:nowrap}
+#startScreen h1 span,#startScreen strong{color:var(--y)}
+#startScreen strong{font-size:14px;letter-spacing:3px;display:flex;align-items:center;gap:10px}
+#startScreen strong:before{content:'';height:13px;width:26px;background:repeating-linear-gradient(110deg,var(--y) 0 5px,transparent 5px 8px)}
+#startScreen p{margin:12px 0 22px;color:#d3dce6;line-height:1.8}
+#startScreen label{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #ffffff30;padding:12px 0;font-size:15px;font-weight:bold}
+#startScreen select{font:inherit;color:white;background:#15212fd6;border:1px solid #ffffff45;border-radius:9px;padding:9px 12px;width:55%;cursor:pointer}
+#startScreen .primary{font-size:19px;border-radius:13px;min-height:56px;width:100%;margin:0;color:#14202b;background:var(--y);justify-content:space-between;padding:0 24px}
+#startScreen small{display:block;color:#c7d3de;margin:18px 0 0;letter-spacing:.03em}
+#eventClock{position:fixed;top:calc(var(--s) + 58px);right:var(--s);padding:6px 13px;border-radius:10px;color:#fff;background:#101c29cb;font-weight:700;font-variant-numeric:tabular-nums;font-size:12px}
+#eventClock.alert{background:#a3371a;color:#fff}
+#newGame{width:100%;padding:11px;border-radius:10px;margin-top:8px;background:#ffffff12}
+@media(max-width:720px){#eventClock{font-size:10px;top:91px;padding:4px 8px}#startScreen{background:linear-gradient(90deg,#101b2def,#0c162ab8);justify-content:center}}
+@media(max-height:550px){#startScreen{padding:14px 6vw}#startScreen h1{font-size:37px;margin:6px 0}#startScreen label{padding:4px 0}#startScreen p{margin:4px 0 9px}#startScreen small{margin:7px 0}#startScreen .primary{min-height:42px}}
+#boot b{font-size:26px}#boot p{font-size:16px}#boot div:after{content:"";display:block;height:3px;width:180px;margin:22px auto;border-radius:2px;background:linear-gradient(90deg,#35424d 20%,#ffda45 50%,#35424d 80%);background-size:300% 100%;animation:slide 1.65s linear infinite}@keyframes slide{from{background-position:100%}to{background-position:0%}}</style>
 </head>
 <body>
 <canvas id="game" tabindex="0"></canvas><div id="veil"></div>
-<div id="hud">
-<div id="touch"><div id="pad"><div id="knob"></div></div><button id="shoot">使用</button><button id="hop">跳跃</button></div><div id="top">
-<div class="brand"><svg viewBox="0 0 56 56" fill="none"><path d="M4 15 26 3l12 6-9 5 8 4-11 6z" fill="#fff29f"/><path d="M3 19 24 30v23L3 41z" fill="#ffcd22"/><path d="m29 29 8-4v9l10-5v13L29 53z" fill="#ffb300"/><path fill="#ffdd43" d="m42 13 10-5 3 11-11 5zM37 1h6v6h-6z"/><path fill="#fff7b6" d="m46 12 6-4 3 5-8 4z"/></svg><div><strong>曲江破坏场</strong><small>西安理工大学 · 曲江校区</small></div></div>
+<div id="hud"><div id="eventClock"></div>
+<div id="touch"><div id="pad"><div id="knob"></div></div><button id="shoot">使用</button><button id="sink">下降</button><button id="hop">跳跃</button></div><div id="top">
+<div class="brand"><svg viewBox="0 0 56 56" fill="none"><path d="M4 15 26 3l12 6-9 5 8 4-11 6z" fill="#fff29f"/><path d="M3 19 24 30v23L3 41z" fill="#ffcd22"/><path d="m29 29 8-4v9l10-5v13L29 53z" fill="#ffb300"/><path fill="#ffdd43" d="m42 13 10-5 3 11-11 5zM37 1h6v6h-6z"/><path fill="#fff7b6" d="m46 12 6-4 3 5-8 4z"/></svg><div><strong>曲江破坏场</strong><small>青龙寺职业技术学院</small></div></div>
 <div id="nav"><div class="glass" id="views" role="group" aria-label="破坏视角">
 <button id="first" title="第一人称 G"><svg class="ui" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="1.2"/></svg>第一人称</button>
 <button id="god" title="上帝视角 G"><svg class="ui" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM2 13l10 5 10-5M2 17l10 5 10-5"/></svg>上帝视角</button><kbd>G</kbd></div>
@@ -184,7 +201,7 @@ body:not(.orbit) #toolbar .tool svg{width:56px;height:48px}
 <div class="row"><b>切换视角 / 选择工具</b><span>G / 数字键</span></div>
 <div class="row"><b>地图 / 换教室 / 回到地标</b><span>M / B / F</span></div>
 <div class="row"><b>慢动作 / 暂停 / 重建</b><span>C / P / R</span></div>
-<p><strong>第一人称</strong>　点击画面后用鼠标转向，WASD 移动，Shift 冲刺，空格跳跃。1 大锤挥击，2 电锯持续锯切，3 破拆枪散射，4 脉冲炮按住蓄力、松开发射，5 牵引枪按住抓取、松开甩出。滚轮换武器，右键瞄准，Esc 释放鼠标。按 T 前往中央水池。</p>
+<p><strong>第一人称</strong>　点击画面后用鼠标转向，WASD 移动，Shift 冲刺，单击空格跳跃，双击空格起飞或退出飞行。飞行时按住空格或 E 上升，Q 下降，Shift 加速，松开悬停。触屏双击跳跃起飞，双击上升退出。1 大锤挥击，2 电锯持续锯切，3 破拆枪散射，4 脉冲炮按住蓄力、松开发射，5 牵引枪按住抓取、松开甩出。滚轮换武器，右键瞄准，Esc 释放鼠标。按 T 前往中央水池。</p>
 <p><strong>上帝视角</strong>　1–5 依次选择冲击波、钢球、陨石、激光和引力场。左键点击破坏，按住可连续攻击。激光可拖动扫射，引力场松开弹飞碎块。左键快速拖动或中键拖动环绕，右键平移，滚轮缩放。WASD 平移，Q / E 降低或升高视角。</p>
 <p>两种视角均可按 J 攻击，用加减键调节力度。触屏俯瞰时单指点按破坏，拖动旋转，双指平移或缩放。</p>
 </div>
@@ -192,11 +209,20 @@ body:not(.orbit) #toolbar .tool svg{width:56px;height:48px}
 <label class="row"><b>转向灵敏度</b><input type="range" id="sensitivity" min="35" max="185" value="100" step="5" aria-label="转向灵敏度"><output id="sensValue">100%</output></label>
 <label class="row"><b>音效音量</b><input type="range" id="volume" min="0" max="100" step="5" value="80" aria-label="音效音量"><output id="volValue">80%</output></label>
 <label class="row"><b>撞击时镜头震动</b><input type="checkbox" id="rumble" checked></label></div>
-<button class="primary" id="resume">继续游戏</button></section>
+<button class="primary" id="resume">继续游戏</button><button id="newGame">返回主菜单并重开</button></section>
 <section id="mapbox" hidden class="glass dialog"><button class="close" data-icon="close" title="关闭"></button><h2><i data-icon="pin"></i>曲江校区</h2><div id="map"><canvas id="minimap" width="1600" height="800"></canvas></div><div id="rooms"></div><p>点击地标传送　·　选择教室进入第一人称　·　B 轮换教室</p></section>
 </div>
+<div id="startScreen" hidden><section>
+<strong>青龙寺职业技术学院</strong>
+<h1>曲江<span>破坏场</span></h1>
+<label>初始视角<select id="startMode"><option value="first">第一人称</option><option value="god">上帝视角</option></select></label>
+<label>出生地点<select id="spawn"></select></label>
+<p>开局 60 秒后，失控直升机会飞向你当时的位置。留意倒计时，及时避开坠落点。</p>
+<button class="primary" id="begin">开始游戏 <span>→</span></button>
+<small>双击空格飞行　·　G 切换视角　·　P 暂停菜单</small>
+</section></div>
 <div id="boot"><div><b>曲江破坏场</b><p id="loading">正在加载校园模型和贴图…</p></div></div>
-<script src="./play-F7LNFTXN.js" onerror="document.getElementById('loading').textContent='游戏加载失败，请检查网络并刷新页面。'"></script>
+<script src="./play-S4ZCZBEO.js" onerror="document.getElementById('loading').textContent='游戏加载失败，请检查网络并刷新页面。'"></script>
 <script type="text/plain" id="licenses">The MIT License
 
 Copyright © 2010-2025 three.js authors
