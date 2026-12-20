@@ -5,7 +5,7 @@
 <title>曲江破坏场 · 双视角</title>
 <meta name="description" content="曲江校区 3D 物理解压游戏。五种第一人称武器、五种上帝视角工具和动态水面，支持键鼠和触屏操作。非官方校园模拟作品。">
 <link rel="icon" href="data:,">
-<link rel="preload" as="script" href="./play-NTXU3DYD.js">
+<link rel="preload" as="script" href="./play-HVDVSTNF.js">
 <link rel="preload" href="./media/red_bricks_04-LSKAKEQB.jpg" as="image" crossorigin>
 <link rel="preload" href="./media/concrete_floor_02-4MTAUNOX.jpg" as="image" crossorigin>
 <link rel="preload" href="./media/leaf-JRH2KXBX.jpg" as="image" crossorigin>
@@ -163,6 +163,15 @@ body:not(.orbit) #toolbar .tool svg{width:56px;height:48px}
 #captainFeed span{position:absolute;left:0;bottom:0;background:#101b28e0;color:var(--y);font-weight:bold;border-top-right-radius:9px;font-size:12px;padding:4px 10px}
 @media(max-width:720px),(max-height:530px){#captainFeed{width:min(41vw,28vh);top:110px}#captainFeed span{padding:2px 6px;font-size:10px}}
 @media(max-height:530px){#captainFeed{top:62px}}
+
+#freeze{position:fixed;right:var(--s);top:calc(var(--s) + 60px);background:#111d2bde;border:1px solid #ffffff26;padding:8px 12px;border-radius:12px;font-size:12px;color:#cdeaff}
+#freeze.on{background:#8de8ff;color:#102232}
+#freeze svg{width:16px;height:16px}
+.stopped #veil{box-shadow:inset 0 0 76px #73d8ff88}
+#toolbar .tool{width:clamp(48px,calc((100vw - 470px)/6),84px)}
+@media(max-width:880px){#toolbar .tool{width:min(66px,calc((100vw - 50px)/6))}#freeze{top:62px}#freeze kbd{display:none}}
+@media(max-width:520px){#freeze{font-size:11px;top:58px;padding:6px 8px}#toolbar .tool span{font-size:10px}body:not(.orbit) #toolbar .tool svg{width:39px}}
+@media(max-height:560px) and (min-width:690px){#toolbar .tool{width:clamp(40px,calc((100vw - 398px)/6),68px)}}
 #boot b{font-size:26px}#boot p{font-size:16px}#boot div:after{content:"";display:block;height:3px;width:180px;margin:22px auto;border-radius:2px;background:linear-gradient(90deg,#35424d 20%,#ffda45 50%,#35424d 80%);background-size:300% 100%;animation:slide 1.65s linear infinite}@keyframes slide{from{background-position:100%}to{background-position:0%}}</style>
 </head>
 <body>
@@ -174,11 +183,11 @@ body:not(.orbit) #toolbar .tool svg{width:56px;height:48px}
 <button id="first" title="第一人称 G"><svg class="ui" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="1.2"/></svg>第一人称</button>
 <button id="god" title="上帝视角 G"><svg class="ui" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM2 13l10 5 10-5M2 17l10 5 10-5"/></svg>上帝视角</button><kbd>G</kbd></div>
 <div id="loc" class="glass"><button id="prev" title="上个地点 [ " data-icon="left"></button><button id="place" title="打开校园地图 M"><i data-icon="pin"></i><span id="placeName">图书馆</span><i data-icon="down"></i></button><button id="next" title="下个地点 ]" data-icon="right"></button></div>
-</div><div id="quick"><div class="glass utilities"><button id="audio" title="音效 V" data-icon="sound"></button><button id="pause" title="暂停 P" data-icon="pause"></button><button id="help" title="操作说明 H" data-icon="help"></button></div><button id="reset" title="重建校园 R"><i data-icon="reset"></i><span>重建</span><kbd>R</kbd></button></div>
+</div><button id="freeze" title="冻结时间 X" aria-pressed="false"><svg class="ui" viewBox="0 0 24 24"><path d="M12 1v22M2 6l20 12M2 18 22 6M9 3l3 3 3-3M9 21l3-3 3 3M3 10l4-1-1-4M21 14l-4 1 1 4M6 19l1-4-4-1M18 5l-1 4 4 1"/></svg><span>冻结时间</span><kbd>X</kbd></button><div id="quick"><div class="glass utilities"><button id="audio" title="音效 V" data-icon="sound"></button><button id="pause" title="暂停 P" data-icon="pause"></button><button id="help" title="操作说明 H" data-icon="help"></button></div><button id="reset" title="重建校园 R"><i data-icon="reset"></i><span>重建</span><kbd>R</kbd></button></div>
 </div>
 <div id="bottom">
 <div class="panel" id="status"><div class="line"><span><i data-icon="blocks"></i><b>校园破坏率</b></span></div><div class="line numbers"><strong id="rate">0.00%</strong><span id="broken">0 块</span></div><div id="meter"><div id="fill"></div></div></div>
-<div id="toolbox"><div id="hint">点击进入　·　1–5 换武器　·　B 换教室　·　T 水池　·　G 切换视角</div><div id="toolbar"></div></div>
+<div id="toolbox"><div id="hint">点击进入　·　1–6 换武器　·　B 换教室　·　T 水池　·　G 切换视角</div><div id="toolbar"></div></div>
 <div class="panel" id="power"><div class="line"><span><i data-icon="bolt"></i><b>破坏力度</b></span><strong id="strength">65%</strong></div><input id="force" type="range" min="10" max="100" step="5" value="65" aria-label="破坏力度"><button id="slow" title="慢动作 C"><i data-icon="time"></i><span>慢动作</span><kbd>C</kbd></button></div>
 </div>
 <svg id="ret" viewBox="0 0 32 32"><circle cx="16" cy="16" r="8"/><circle id="cutting" cx="16" cy="16" r="14" transform="rotate(-90 16 16)" pathLength="100" stroke-dasharray="0 100" style="stroke:#ffce32;stroke-width:3"/><path d="M16 1v6m0 18v6M1 16h6m18 0h6"/><rect x="14.5" y="14.5" width="3" height="3" rx="1.5" fill="white"/></svg>
@@ -189,9 +198,9 @@ body:not(.orbit) #toolbar .tool svg{width:56px;height:48px}
 <div class="row"><b>切换视角 / 选择工具</b><span>G / 数字键</span></div>
 <div class="row"><b>地图 / 换教室 / 回到地标</b><span>M / B / F</span></div>
 <div class="row"><b>慢动作 / 暂停 / 重建</b><span>C / P / R</span></div>
-<p><strong>第一人称</strong>　点击画面后用鼠标转向，WASD 移动，Shift 冲刺，单击空格跳跃，双击空格起飞或退出飞行。飞行时按住空格或 E 上升，Q 下降，Shift 加速，松开悬停。触屏双击跳跃起飞，双击上升退出。1 大锤挥击，2 电锯持续锯切，3 破拆枪散射，4 脉冲炮按住蓄力、松开发射，5 牵引枪按住抓取、松开甩出。滚轮换武器，右键瞄准，Esc 释放鼠标。按 T 前往中央水池。</p>
-<p><strong>上帝视角</strong>　1–5 依次选择冲击波、钢球、陨石、激光和引力场。左键点击破坏，按住可连续攻击。激光可拖动扫射，引力场松开弹飞碎块。左键快速拖动或中键拖动环绕，右键平移，滚轮缩放。WASD 平移，Q / E 降低或升高视角。</p>
-<p>两种视角均可按 J 攻击，用加减键调节力度。触屏俯瞰时单指点按破坏，拖动旋转，双指平移或缩放。</p>
+<p><strong>第一人称</strong>　点击画面后用鼠标转向，WASD 移动，Shift 冲刺，单击空格跳跃，双击空格起飞或退出飞行。飞行时按住空格或 E 上升，Q 下降，Shift 加速，松开悬停。触屏双击跳跃起飞，双击上升退出。1 大锤挥击，2 电锯持续锯切，3 破拆枪散射，4 脉冲炮按住蓄力、松开发射，5 牵引枪按住抓取、松开甩出，6 超级拳套按住蓄力、靠近目标松开出拳。滚轮换武器，右键瞄准，Esc 释放鼠标。按 T 前往中央水池。</p>
+<p><strong>上帝视角</strong>　1–5 依次选择冲击波、钢球、陨石、激光和引力场。6 龙卷风，点选起始位置。左键点击破坏，按住可连续攻击。激光可拖动扫射，引力场松开弹飞碎块。左键快速拖动或中键拖动环绕，右键平移，滚轮缩放。WASD 平移，Q / E 降低或升高视角。</p>
+<p>按 X 冻结或恢复时间，冻结期间可以移动观察。两种视角均可按 J 攻击，用加减键调节力度。触屏俯瞰时单指点按破坏，拖动旋转，双指平移或缩放。</p>
 </div>
 <div id="pauseStats"></div><div id="settings">
 <label class="row"><b>转向灵敏度</b><input type="range" id="sensitivity" min="35" max="185" value="100" step="5" aria-label="转向灵敏度"><output id="sensValue">100%</output></label>
@@ -201,7 +210,7 @@ body:not(.orbit) #toolbar .tool svg{width:56px;height:48px}
 <section id="mapbox" hidden class="glass dialog"><button class="close" data-icon="close" title="关闭"></button><h2><i data-icon="pin"></i>曲江校区</h2><div id="map"><canvas id="minimap" width="1600" height="800"></canvas></div><div id="rooms"></div><p>点击地标传送　·　选择教室进入第一人称　·　B 轮换教室</p></section>
 </div>
 <div id="boot"><div><b>曲江破坏场</b><p id="loading">正在加载校园模型和贴图…</p></div></div>
-<script src="./play-NTXU3DYD.js" onerror="document.getElementById('loading').textContent='游戏加载失败，请检查网络并刷新页面。'"></script>
+<script src="./play-HVDVSTNF.js" onerror="document.getElementById('loading').textContent='游戏加载失败，请检查网络并刷新页面。'"></script>
 <script type="text/plain" id="licenses">The MIT License
 
 Copyright © 2010-2025 three.js authors
