@@ -5,7 +5,7 @@
 <title>曲江破坏场 · 双视角</title>
 <meta name="description" content="曲江校区 3D 物理解压游戏。五种第一人称武器、五种上帝视角工具和动态水面，支持键鼠和触屏操作。非官方校园模拟作品。">
 <link rel="icon" href="data:,">
-<link rel="preload" as="script" href="./play-S4ZCZBEO.js">
+<link rel="preload" as="script" href="./play-FY6ZGWDS.js">
 <link rel="preload" href="./media/red_bricks_04-LSKAKEQB.jpg" as="image" crossorigin>
 <link rel="preload" href="./media/concrete_floor_02-4MTAUNOX.jpg" as="image" crossorigin>
 <link rel="preload" href="./media/leaf-JRH2KXBX.jpg" as="image" crossorigin>
@@ -175,11 +175,16 @@ body:not(.orbit) #toolbar .tool svg{width:56px;height:48px}
 #newGame{width:100%;padding:11px;border-radius:10px;margin-top:8px;background:#ffffff12}
 @media(max-width:720px){#eventClock{font-size:10px;top:91px;padding:4px 8px}#startScreen{background:linear-gradient(90deg,#101b2def,#0c162ab8);justify-content:center}}
 @media(max-height:550px){#startScreen{padding:14px 6vw}#startScreen h1{font-size:37px;margin:6px 0}#startScreen label{padding:4px 0}#startScreen p{margin:4px 0 9px}#startScreen small{margin:7px 0}#startScreen .primary{min-height:42px}}
+
+#captainFeed{position:fixed;left:var(--s);top:calc(var(--s) + 64px);width:clamp(230px,24vw,390px);aspect-ratio:1.62;outline:2px solid #ffda45;box-shadow:0 5px 20px #0005;pointer-events:none}
+#captainFeed span{position:absolute;left:0;bottom:0;background:#101b28e0;color:var(--y);font-weight:bold;border-top-right-radius:9px;font-size:12px;padding:4px 10px}
+@media(max-width:720px),(max-height:530px){#captainFeed{width:min(41vw,28vh);top:110px}#captainFeed span{padding:2px 6px;font-size:10px}}
+@media(max-height:530px){#captainFeed{top:62px}}
 #boot b{font-size:26px}#boot p{font-size:16px}#boot div:after{content:"";display:block;height:3px;width:180px;margin:22px auto;border-radius:2px;background:linear-gradient(90deg,#35424d 20%,#ffda45 50%,#35424d 80%);background-size:300% 100%;animation:slide 1.65s linear infinite}@keyframes slide{from{background-position:100%}to{background-position:0%}}</style>
 </head>
 <body>
 <canvas id="game" tabindex="0"></canvas><div id="veil"></div>
-<div id="hud"><div id="eventClock"></div>
+<div id="hud"><div id="captainFeed" hidden><span>●　机长 · 牢大</span></div><div id="eventClock"></div>
 <div id="touch"><div id="pad"><div id="knob"></div></div><button id="shoot">使用</button><button id="sink">下降</button><button id="hop">跳跃</button></div><div id="top">
 <div class="brand"><svg viewBox="0 0 56 56" fill="none"><path d="M4 15 26 3l12 6-9 5 8 4-11 6z" fill="#fff29f"/><path d="M3 19 24 30v23L3 41z" fill="#ffcd22"/><path d="m29 29 8-4v9l10-5v13L29 53z" fill="#ffb300"/><path fill="#ffdd43" d="m42 13 10-5 3 11-11 5zM37 1h6v6h-6z"/><path fill="#fff7b6" d="m46 12 6-4 3 5-8 4z"/></svg><div><strong>曲江破坏场</strong><small>青龙寺职业技术学院</small></div></div>
 <div id="nav"><div class="glass" id="views" role="group" aria-label="破坏视角">
@@ -222,7 +227,7 @@ body:not(.orbit) #toolbar .tool svg{width:56px;height:48px}
 <small>双击空格飞行　·　G 切换视角　·　P 暂停菜单</small>
 </section></div>
 <div id="boot"><div><b>曲江破坏场</b><p id="loading">正在加载校园模型和贴图…</p></div></div>
-<script src="./play-S4ZCZBEO.js" onerror="document.getElementById('loading').textContent='游戏加载失败，请检查网络并刷新页面。'"></script>
+<script src="./play-FY6ZGWDS.js" onerror="document.getElementById('loading').textContent='游戏加载失败，请检查网络并刷新页面。'"></script>
 <script type="text/plain" id="licenses">The MIT License
 
 Copyright © 2010-2025 three.js authors
